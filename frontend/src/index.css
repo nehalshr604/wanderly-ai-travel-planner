@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Colors =====
+   Each color is three numbers (red green blue), so Tailwind can still add opacity to it.
+   The dark theme only changes these numbers. */
+:root {
+  --c-background: 255 248 245;
+  --c-primary: 153 65 28;
+  --c-primary-container: 184 89 50;
+  --c-secondary: 84 99 76;
+  --c-tertiary: 121 84 43;
+  --c-tertiary-container: 149 109 64;
+  --c-on-surface: 33 26 22;
+  --c-on-surface-variant: 86 66 60;
+  --c-outline: 137 114 106;
+  --c-outline-variant: 220 193 183;
+  --c-surface-container: 249 235 229;
+  --c-surface-container-low: 255 241 234;
+  --c-surface-container-high: 243 229 223;
+  --c-surface-container-highest: 237 224 217;
+  --c-surface-container-lowest: 255 255 255;
+  --c-gold: 212 165 116;
+  color-scheme: light;
+}
+
+html.dark {
+  --c-background: 26 20 17;
+  --c-primary: 204 99 57;
+  --c-primary-container: 154 69 38;
+  --c-secondary: 111 138 99;
+  --c-tertiary: 168 121 63;
+  --c-tertiary-container: 138 95 51;
+  --c-on-surface: 240 228 221;
+  --c-on-surface-variant: 203 184 174;
+  --c-outline: 158 133 123;
+  --c-outline-variant: 84 67 59;
+  --c-surface-container: 45 36 31;
+  --c-surface-container-low: 34 27 23;
+  --c-surface-container-high: 56 46 40;
+  --c-surface-container-highest: 68 57 50;
+  --c-surface-container-lowest: 37 29 25;
+  --c-gold: 212 165 116;
+  color-scheme: dark; /* date pickers, checkboxes and scrollbars follow the dark theme too */
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: rgb(var(--c-background));
+    color: rgb(var(--c-on-surface));
+  }
+  ::selection {
+    background: rgb(var(--c-primary) / 0.28);
+  }
+  /* A clear ring for people who move with the keyboard. Inputs already show a colored border. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-primary));
+    outline-offset: 2px;
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+  }
+}
+
+/* Smooth scrolling, only for people who have not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A thin, themed scrollbar on bigger screens */
+@media (min-width: 768px) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-outline-variant)) transparent;
+  }
+}
+
+/* While the theme changes, colors fade instead of jumping (the class is added for a moment by theme.js) */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease !important;
+}
+
+/* ===== Dark theme: colors that were written directly in the pages ===== */
+html.dark .bg-white {
+  background-color: rgb(var(--c-surface-container-lowest));
+}
+html.dark .bg-white\/70 {
+  background-color: rgb(var(--c-surface-container-lowest) / 0.7);
+}
+html.dark .hover\:bg-white\/90:hover {
+  background-color: rgb(var(--c-surface-container-lowest) / 0.9);
+}
+html.dark .bg-red-50 {
+  background-color: rgba(220, 70, 70, 0.14);
+}
+html.dark .bg-red-50\/60 {
+  background-color: rgba(220, 70, 70, 0.1);
+}
+html.dark .border-red-200 {
+  border-color: rgba(240, 120, 120, 0.4);
+}
+html.dark .text-red-700 {
+  color: #f5a3a3;
+}
+html.dark .text-red-800 {
+  color: #f7b4b4;
+}
+html.dark .text-red-900\/80 {
+  color: rgba(247, 190, 190, 0.85);
+}
+
+/* Loading boxes and hover shadows, tuned for dark */
+html.dark .skeleton {
+  background: linear-gradient(90deg, rgba(255, 235, 220, 0.05) 25%, rgba(255, 235, 220, 0.13) 37%, rgba(255, 235, 220, 0.05) 63%);
+  background-size: 200% 100%;
+}
+html.dark .lift:hover {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+/* The chart tooltip (from the chart library) */
+html.dark .recharts-default-tooltip {
+  background-color: rgb(var(--c-surface-container-high)) !important;
+  border-color: rgb(var(--c-outline-variant)) !important;
+}
+html.dark .recharts-tooltip-label,
+html.dark .recharts-tooltip-item {
+  color: rgb(var(--c-on-surface)) !important;
+}

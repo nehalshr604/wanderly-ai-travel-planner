@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+test.http
+dist/
+build/
+.vscode/
+*.log
+.DS_Store

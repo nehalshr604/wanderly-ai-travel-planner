@@ -1,0 +1,215 @@
+/* Wanderly animations. Plain CSS, no library needed. */
+
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes ring-pulse {
+  0% { transform: scale(0.85); opacity: 0.55; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes celebrate {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+/* The whole page fades in. Only opacity is used here, because a transform on the page
+   would break the position of fixed bars (like the bottom nav) while it plays. */
+.page-enter {
+  animation: page-in 0.35s ease-out both;
+}
+
+/* A block slides up and fades in. Set style={{ '--i': index }} to make blocks come one after another. */
+.fade-up {
+  animation: fade-up 0.5s ease-out both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.pop-in {
+  animation: pop-in 0.3s ease-out both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+/* Dark overlay behind a sheet, and the sheet that slides up from the bottom */
+.overlay-in {
+  animation: fade-in 0.25s ease-out both;
+}
+.sheet-in {
+  animation: sheet-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A shimmering grey box, shown instead of "Loading..." text */
+.skeleton {
+  background: linear-gradient(90deg, rgba(120, 100, 90, 0.08) 25%, rgba(120, 100, 90, 0.18) 37%, rgba(120, 100, 90, 0.08) 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 0.75rem;
+}
+
+/* Gentle movement for icons */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* A circle that grows and fades, used behind the loading icon */
+.ring-pulse {
+  animation: ring-pulse 2.2s ease-out infinite;
+}
+
+/* A bar that grows from the left. Set --i to start them one after another. */
+.grow-x {
+  transform-origin: left;
+  animation: grow-x 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+
+.celebrate {
+  animation: celebrate 0.7s ease-out both;
+}
+
+/* A photo that zooms in very slowly and back */
+.kenburns {
+  animation: kenburns 18s ease-in-out infinite alternate;
+}
+
+/* A quick left and right shake, for error messages */
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* A soft light that sweeps across a button every few seconds */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  animation: sheen 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* A section waits invisible, then rises into place once it scrolls into view (see Reveal.jsx) */
+.reveal-wait {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease-out var(--d, 0ms), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+}
+
+/* Buttons shrink a little when pressed */
+.press {
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.2s ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Cards rise a little when the mouse is over them */
+.lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(60, 40, 30, 0.1);
+}
+
+/* People who turned animations off in their device settings get no motion */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .fade-up,
+  .pop-in,
+  .overlay-in,
+  .sheet-in,
+  .skeleton,
+  .float,
+  .ring-pulse,
+  .grow-x,
+  .celebrate,
+  .kenburns,
+  .shake {
+    animation: none;
+  }
+  .sheen::after {
+    animation: none;
+    display: none;
+  }
+  .reveal-wait {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-in,
+  .press,
+  .lift {
+    transition: none;
+  }
+  .press:active,
+  .lift:hover {
+    transform: none;
+  }
+}

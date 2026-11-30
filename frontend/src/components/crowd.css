@@ -1,0 +1,38 @@
+/* Animations for the little travelers in the Planner (see Crowd.jsx) */
+
+@keyframes crowd-in {
+  0% { opacity: 0; transform: translateY(14px) scale(0.3) rotate(-12deg); }
+  55% { opacity: 1; transform: translateY(-5px) scale(1.15) rotate(4deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes crowd-out {
+  to { opacity: 0; transform: translateY(10px) scale(0.2) rotate(10deg); }
+}
+
+@keyframes crowd-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* A traveler jumps in, or spins away */
+.crowd-in {
+  animation: crowd-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.crowd-out {
+  animation: crowd-out 0.25s ease-in both;
+}
+
+/* A gentle up and down, a little different for each traveler */
+.crowd-bob {
+  animation: crowd-bob 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--n, 0) * 0.18s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crowd-in,
+  .crowd-out,
+  .crowd-bob {
+    animation: none;
+  }
+}

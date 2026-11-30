@@ -1,0 +1,27 @@
+/* The waving hand of the avatars (see Avatar.jsx) */
+
+@keyframes avatar-wave {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(-17deg); }
+  20% { transform: rotate(9deg); }
+  30% { transform: rotate(-17deg); }
+  40% { transform: rotate(9deg); }
+  50% { transform: rotate(-9deg); }
+}
+
+/* The arm turns around the shoulder (these numbers are points inside the 64 by 64 drawing) */
+.avatar-arm {
+  transform-origin: 46px 57px;
+}
+
+.avatar-wave .avatar-arm,
+.avatar-tile:hover .avatar-arm {
+  animation: avatar-wave 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-wave .avatar-arm,
+  .avatar-tile:hover .avatar-arm {
+    animation: none;
+  }
+}

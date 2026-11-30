@@ -1,0 +1,124 @@
+/* The animated background that fills the empty space beside the app on laptops and desktops.
+   On phones it is hidden, so the app looks exactly as before. */
+
+.app-backdrop {
+  display: none;
+}
+.bd-caption {
+  display: none;
+}
+
+@keyframes bd-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(-8deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translate3d(var(--sway, 30px), -115vh, 0) rotate(10deg); opacity: 0; }
+}
+
+@keyframes bd-blob {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, -30px, 0) scale(1.15); }
+}
+
+@keyframes bd-route {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -160; }
+}
+
+@media (min-width: 768px) {
+  .app-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(135deg, #f7ebe1 0%, #f1e1d4 50%, #ebdfcf 100%);
+  }
+
+  /* The app itself sits in a centered frame, as wide as a large phone */
+  .app-frame {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: rgb(var(--c-background));
+    box-shadow: 0 0 0 1px rgba(153, 65, 28, 0.08), 0 24px 80px rgba(70, 40, 25, 0.22);
+  }
+
+  /* The dark theme version of the background and the frame */
+  html.dark .app-backdrop {
+    background: linear-gradient(135deg, #120d0a 0%, #1a1310 50%, #160f0c 100%);
+  }
+  html.dark .app-frame {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 80px rgba(0, 0, 0, 0.65);
+  }
+  html.dark .bd-icon {
+    filter: brightness(2.2) saturate(1.1);
+  }
+  html.dark .bd-route path {
+    stroke: rgba(255, 190, 150, 0.22);
+  }
+
+  /* Big soft glows that drift slowly. Gradients are used instead of blur, so it stays light. */
+  .bd-blob {
+    position: absolute;
+    border-radius: 9999px;
+    animation: bd-blob 22s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .bd-icon {
+    position: absolute;
+    bottom: -80px;
+    animation: bd-drift linear infinite;
+    will-change: transform, opacity;
+  }
+
+  .bd-route {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .bd-route path {
+    fill: none;
+    stroke: rgba(153, 65, 28, 0.28);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 6 10;
+    vector-effect: non-scaling-stroke;
+    animation: bd-route 14s linear infinite;
+  }
+}
+
+/* The left side text only shows when the screen is wide enough to have room for it */
+@media (min-width: 1100px) {
+  .bd-caption {
+    display: flex;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc((100vw - 28rem) / 2);
+    padding: 0 2.5rem;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* People who turned animations off in their device settings get a still background */
+@media (prefers-reduced-motion: reduce) {
+  .bd-blob,
+  .bd-route path {
+    animation: none;
+  }
+  .bd-icon {
+    animation: none;
+    bottom: auto;
+    top: var(--y, 50%);
+    opacity: 0.3;
+  }
+}
